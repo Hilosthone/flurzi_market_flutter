@@ -60,5 +60,3 @@ lib/
 *Hilosthone Sulyman* *Full-Stack & Mobile Developer*
 
 ---
-
-**Would you like me to help you generate a `.gitignore` file now to make sure your repo stays clean before your first push?**
