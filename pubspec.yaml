@@ -1,0 +1,32 @@
+name: flurzi_market
+description: "Flurzi Marketplace - Purpose-driven mobile platform."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Navigation - Required for AppRouter
+  go_router: ^13.2.0
+
+  # State Management - Essential for Auth logic and Purpose Selection
+  flutter_riverpod: ^2.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Pre-emptively adding assets section for Splash/Welcome logos
+  assets:
+    - assets/images/
+    - assets/icons/
