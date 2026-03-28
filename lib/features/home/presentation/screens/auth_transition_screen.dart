@@ -9,29 +9,48 @@ class AuthTransitionScreen extends StatefulWidget {
   State<AuthTransitionScreen> createState() => _AuthTransitionScreenState();
 }
 
-class _AuthTransitionScreenState extends State<AuthTransitionScreen> {
+class _AuthTransitionScreenState extends State<AuthTransitionScreen> with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _scaleAnimation;
+
   @override
   void initState() {
     super.initState();
+
+    // 7.2: Soft entry animation for the brand mark
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+    _scaleAnimation = CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.elasticOut,
+    );
+
+    _animationController.forward();
     _determineNavigation();
   }
 
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
   void _determineNavigation() async {
-    // 1. Brief delay for the "Confident Tech" greeting aesthetic
-    await Future.delayed(const Duration(milliseconds: 2000));
+    // 7.2: Brief delay for branding/UX logic sync
+    await Future.delayed(const Duration(milliseconds: 2500));
 
     if (!mounted) return;
 
-    // 2. Navigation Logic:
-    // For now, we hardcode 'isNewUser' to true to test the Purpose Selection flow.
-    // Later, this will check your Backend/Preferences for a 'last_mode' key.
-    bool isNewUser = true;
+    // TODO: Connect to your Preferences or Auth Provider
+    // Logic: If first time -> Purpose Selection (8.0). If returning -> Last Mode.
+    bool isFirstTime = true;
 
-    if (isNewUser) {
-      // PATH CHECK: Must match path in AppRouter exactly
+    if (isFirstTime) {
       context.go('/purpose-selection');
     } else {
-      // Defaulting to Buyer Mode if they aren't new
+      // Defaulting to the Buyer experience for returning users
       context.go('/buyer-home');
     }
   }
@@ -42,61 +61,90 @@ class _AuthTransitionScreenState extends State<AuthTransitionScreen> {
       backgroundColor: AppColors.background,
       body: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 32),
+        padding: const EdgeInsets.symmetric(horizontal: 40),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // User Avatar / Brand Mark
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.primary.withOpacity(0.1), width: 2),
-              ),
-              child: const Icon(
-                  Icons.face_retouching_natural_rounded,
-                  size: 48,
-                  color: AppColors.primary
+            // 7.2: Animated User Identity Placeholder
+            ScaleTransition(
+              scale: _scaleAnimation,
+              child: Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withOpacity(0.05),
+                      blurRadius: 20,
+                      spreadRadius: 5,
+                    )
+                  ],
+                  border: Border.all(
+                    color: AppColors.primary.withOpacity(0.1),
+                    width: 1.5,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.face_unlock_rounded, // Premium "Secure Entry" icon
+                  size: 56,
+                  color: AppColors.primary,
+                ),
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 40),
 
-            // Personalized Greeting
+            // Personalized Greeting Header
             const Text(
               "Welcome back, Hilosthone",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary,
-                letterSpacing: -0.5,
+                letterSpacing: -0.8,
               ),
             ),
             const SizedBox(height: 12),
 
             const Text(
-              "Syncing your Flurzi experience...",
+              "Syncing your Flurzi ecosystem details...",
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 15,
-                height: 1.5,
+                height: 1.6,
               ),
             ),
 
-            const SizedBox(height: 48),
+            const SizedBox(height: 64),
 
-            // Clean Tech Loader
-            const SizedBox(
-              width: 120,
-              child: ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-                child: LinearProgressIndicator(
-                  minHeight: 4,
-                  backgroundColor: AppColors.surface,
-                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
-                ),
+            // 7.2: High-Performance Progress Indicator
+            SizedBox(
+              width: 140,
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(12)),
+                    child: LinearProgressIndicator(
+                      minHeight: 3,
+                      backgroundColor: AppColors.surface,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.primary.withOpacity(0.8),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    "SECURE BOOT",
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 2,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

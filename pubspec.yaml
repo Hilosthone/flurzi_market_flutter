@@ -5,28 +5,43 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.3
+  sdk: '>=3.0.0 <4.0.0' # Balanced for maximum compatibility with modern plugins
 
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
 
-  # Navigation - Required for AppRouter
+  # --- 🚦 Navigation ---
   go_router: ^13.2.0
 
-  # State Management - Essential for Auth logic and Purpose Selection
+  # --- 🧠 State Management ---
   flutter_riverpod: ^2.5.1
+
+  # --- 🔐 Security & Biometrics ---
+  local_auth: ^2.3.0
+  local_auth_android: ^1.0.39 # Required for AndroidAuthMessages
+  local_auth_ios: ^1.1.7     # Required for IOSAuthMessages
+  flutter_secure_storage: ^9.2.2 # For storing session tokens securely
+
+  # --- 🎨 UI & Assets ---
+  flutter_svg: ^2.0.10+1      # Critical for sharp, tech-focused vector icons
+  google_fonts: ^6.2.1       # For that custom "W900" typography feel
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
+  flutter_lints: ^3.0.0      # Updated to a more stable version for SDK 3.x
 
 flutter:
   uses-material-design: true
 
-  # Pre-emptively adding assets section for Splash/Welcome logos
   assets:
-    - assets/images/
+    - assets/images/flurzi_logo.png
     - assets/icons/
+
+  # fonts:
+  #   - family: Montserrat
+  #     fonts:
+  #       - asset: assets/fonts/Montserrat-Bold.ttf
+  #         weight: 700
