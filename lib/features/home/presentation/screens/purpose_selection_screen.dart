@@ -1,62 +1,139 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flurzi_market/core/constants/app_colors.dart';
+import 'package:flurzi_market/routes/app_router.dart';
 
-class PurposeSelectionScreen extends StatelessWidget {
+// 🏛️ Premium Components
+import 'package:flurzi_market/core/common_widgets/loading_overlay.dart';
+
+class PurposeSelectionScreen extends StatefulWidget {
   const PurposeSelectionScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 40),
-              const Text(
-                "Choose Your Path",
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                "How do you want to use Flurzi Market today? You can switch this later in your profile.",
-                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
-              ),
-              const SizedBox(height: 40),
+  State<PurposeSelectionScreen> createState() => _PurposeSelectionScreenState();
+}
 
-              // Purpose Cards
-              _buildPurposeCard(
-                context,
-                title: "I want to Buy",
-                subtitle: "Explore products, services, and deals.",
-                icon: Icons.shopping_bag_outlined,
-                color: AppColors.primary,
-                onTap: () => context.go('/buyer-home'),
+class _PurposeSelectionScreenState extends State<PurposeSelectionScreen> {
+  bool _isLoading = false;
+  String _loadingMessage = "CONFIGURING_WORKSPACE";
+
+  // 🏛️ Secure Handshake for Workspace Selection
+  Future<void> _handleSelection(String routeName, String message) async {
+    setState(() {
+      _isLoading = true;
+      _loadingMessage = message.toUpperCase();
+    });
+
+    HapticFeedback.mediumImpact();
+
+    // Simulate workspace provisioning
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (mounted) {
+      setState(() => _isLoading = false);
+      HapticFeedback.lightImpact();
+      context.goNamed(routeName);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Scaffold(
+          backgroundColor: AppColors.background,
+          body: SafeArea(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 28.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 60),
+
+                  // --- 🏛️ PREMIUM HEADER ---
+                  const Text(
+                    "Define Your journey",
+                    style: TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.primary,
+                      letterSpacing: -1.8,
+                      height: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "Select your primary workspace for today. You can toggle between these modes instantly from your dashboard.",
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: AppColors.textSecondary.withOpacity(0.7),
+                      height: 1.6,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+
+                  const SizedBox(height: 48),
+
+                  // --- 🏛️ PATH SELECTIONS ---
+                  _buildPurposeCard(
+                    context,
+                    title: "Premium Buyer",
+                    subtitle: "Access the global marketplace, exclusive deals, and elite services.",
+                    icon: Icons.shopping_cart_checkout_rounded,
+                    accentColor: AppColors.primary,
+                    onTap: () => _handleSelection(AppRouteNames.buyerHome, "Syncing_Marketplace"),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  _buildPurposeCard(
+                    context,
+                    title: "Verified Merchant",
+                    subtitle: "Scale your enterprise, manage inventory, and track global revenue.",
+                    icon: Icons.account_balance_wallet_rounded,
+                    accentColor: Colors.greenAccent.shade700,
+                    onTap: () => _handleSelection(AppRouteNames.sellerHome, "Initializing_Merchant_Hub"),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  _buildPurposeCard(
+                    context,
+                    title: "Knowledge Seeker",
+                    subtitle: "Master new skills with professional courses and accredited certificates.",
+                    icon: Icons.auto_stories_rounded,
+                    accentColor: Colors.orangeAccent.shade700,
+                    onTap: () => _handleSelection(AppRouteNames.learningHome, "Loading_Knowledge_Base"),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  // --- 🏛️ FOOTER NOTE ---
+                  Center(
+                    child: Text(
+                      "SECURE ECOSYSTEM • ENCRYPTED DATA",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.textSecondary.withOpacity(0.3),
+                        letterSpacing: 2.5,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
               ),
-              const SizedBox(height: 20),
-              _buildPurposeCard(
-                context,
-                title: "I want to Sell",
-                subtitle: "List products and manage your business.",
-                icon: Icons.storefront_outlined,
-                color: AppColors.success,
-                onTap: () => context.go('/seller-home'),
-              ),
-              const SizedBox(height: 20),
-              _buildPurposeCard(
-                context,
-                title: "I want to Learn",
-                subtitle: "Access courses and educational content.",
-                icon: Icons.school_outlined,
-                color: AppColors.secondary,
-                onTap: () => context.go('/learning-home'),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
+
+        // 🏛️ 2026 OVERLAY SYSTEM: Dynamic messaging based on selection
+        if (_isLoading)
+          FlurziOverlay(message: _loadingMessage),
+      ],
     );
   }
 
@@ -65,48 +142,80 @@ class PurposeSelectionScreen extends StatelessWidget {
         required String title,
         required String subtitle,
         required IconData icon,
-        required Color color,
+        required Color accentColor,
         required VoidCallback onTap,
       }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.textSecondary.withOpacity(0.1)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 28),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: accentColor.withOpacity(0.05),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(24),
+          splashColor: accentColor.withOpacity(0.05),
+          highlightColor: Colors.transparent,
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.divider.withOpacity(0.5), width: 1),
             ),
-            const SizedBox(width: 20),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            child: Row(
+              children: [
+                Container(
+                  height: 64,
+                  width: 64,
+                  decoration: BoxDecoration(
+                    color: accentColor.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(18),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+                  child: Icon(icon, color: accentColor, size: 30),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textSecondary.withOpacity(0.8),
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14,
+                  color: AppColors.textSecondary.withOpacity(0.3),
+                ),
+              ],
             ),
-            const Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.textSecondary),
-          ],
+          ),
         ),
       ),
     );

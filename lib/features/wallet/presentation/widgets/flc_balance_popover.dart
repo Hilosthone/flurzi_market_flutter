@@ -3,43 +3,83 @@ import 'package:flurzi_market/core/constants/app_colors.dart';
 
 class FlcBalancePopover extends StatelessWidget {
   final double balance;
-  const FlcBalancePopover({super.key, required this.balance});
+
+  const FlcBalancePopover({
+    super.key,
+    required this.balance,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 280,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.surface.withOpacity(0.95),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.primary.withOpacity(0.2)),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 20)],
+      padding: const EdgeInsets.all(24),
+      decoration: const BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text("FLURZI COIN BALANCE", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
-          const SizedBox(height: 12),
+          // Handle for the Bottom Sheet
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: AppColors.divider,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            "WALLET BALANCE",
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.5,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 8),
           Text(
             "${balance.toStringAsFixed(2)} FLC",
-            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: AppColors.primary),
+            style: const TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.w900,
+              color: AppColors.primary,
+            ),
           ),
-          const Divider(height: 32),
-          _actionRow(Icons.add_circle_outline, "Top Up Wallet", () {}),
-          _actionRow(Icons.history_rounded, "Transaction History", () {}),
+          const SizedBox(height: 24),
+          const Divider(),
+          _buildActionItem(
+            icon: Icons.add_circle_outline_rounded,
+            label: "Top Up Wallet",
+            onTap: () {},
+          ),
+          _buildActionItem(
+            icon: Icons.history_rounded,
+            label: "Transaction History",
+            onTap: () {},
+          ),
+          const SizedBox(height: 16),
         ],
       ),
     );
   }
 
-  Widget _actionRow(IconData icon, String label, VoidCallback onTap) {
+  Widget _buildActionItem({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
     return ListTile(
-      leading: Icon(icon, size: 20, color: AppColors.textSecondary),
-      title: Text(label, style: const TextStyle(fontSize: 14)),
+      leading: Icon(icon, color: AppColors.primary),
+      title: Text(
+        label,
+        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+      ),
+      trailing: const Icon(Icons.chevron_right_rounded, size: 20),
       onTap: onTap,
       contentPadding: EdgeInsets.zero,
-      visualDensity: VisualDensity.compact,
     );
   }
 }
