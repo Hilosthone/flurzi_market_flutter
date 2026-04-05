@@ -27,6 +27,7 @@ dependencies:
   # --- 🎨 UI & Assets ---
   flutter_svg: ^2.0.10+1      # Critical for sharp, tech-focused vector icons
   google_fonts: ^6.2.1       # For that custom "W900" typography feel
+  smooth_page_indicator: ^2.0.1
 
 dev_dependencies:
   flutter_test:

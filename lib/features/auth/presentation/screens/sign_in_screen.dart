@@ -1,201 +1,15 @@
-// import 'package:flutter/material.dart';
-// import 'package:go_router/go_router.dart';
-// import 'package:flurzi_market/core/constants/app_colors.dart';
-// import 'package:flurzi_market/core/common_widgets/flurzi_button.dart';
-// import 'package:flurzi_market/core/common_widgets/flurzi_text_field.dart';
-//
-// class SignInScreen extends StatelessWidget {
-//   const SignInScreen({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: AppColors.background,
-//       appBar: AppBar(
-//         backgroundColor: Colors.transparent,
-//         elevation: 0,
-//         leading: IconButton(
-//           icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 20),
-//           onPressed: () => context.pop(),
-//         ),
-//       ),
-//       body: SafeArea(
-//         child: SingleChildScrollView(
-//           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               // Welcome Header
-//               const Text(
-//                 "Welcome Back",
-//                 style: TextStyle(
-//                   fontSize: 32,
-//                   fontWeight: FontWeight.bold,
-//                   color: AppColors.textPrimary,
-//                   letterSpacing: -0.5,
-//                 ),
-//               ),
-//               const SizedBox(height: 12),
-//               const Text(
-//                 "Sign in to continue to the marketplace.",
-//                 style: TextStyle(
-//                   fontSize: 16,
-//                   color: AppColors.textSecondary,
-//                   height: 1.5,
-//                 ),
-//               ),
-//               const SizedBox(height: 40),
-//
-//               // Form Fields
-//               const FlurziTextField(
-//                 label: "Email Address",
-//                 hint: "Enter your email",
-//                 keyboardType: TextInputType.emailAddress,
-//                 prefixIcon: Icons.email_outlined,
-//               ),
-//               const SizedBox(height: 24),
-//               const FlurziTextField(
-//                 label: "Password",
-//                 hint: "Enter your password",
-//                 isPassword: true,
-//                 prefixIcon: Icons.lock_outline_rounded,
-//               ),
-//
-//               // Forgot Password Link
-//               Align(
-//                 alignment: Alignment.centerRight,
-//                 child: TextButton(
-//                   onPressed: () => context.push('/forgot-password'),
-//                   style: TextButton.styleFrom(
-//                     foregroundColor: AppColors.primary,
-//                     padding: EdgeInsets.zero,
-//                   ),
-//                   child: const Text(
-//                     "Forgot Password?",
-//                     style: TextStyle(fontWeight: FontWeight.w600),
-//                   ),
-//                 ),
-//               ),
-//               const SizedBox(height: 32),
-//
-//               // 7.1: Authenticated Entry Logic
-//               FlurziButton(
-//                 text: "Sign In",
-//                 onPressed: () {
-//                   context.go('/auth-transition');
-//                 },
-//               ),
-//
-//               const SizedBox(height: 32),
-//
-//               // --- SOCIAL AUTH SECTION ---
-//               Row(
-//                 children: [
-//                   Expanded(child: Divider(color: AppColors.textSecondary.withOpacity(0.2))),
-//                   const Padding(
-//                     padding: EdgeInsets.symmetric(horizontal: 16.0),
-//                     child: Text(
-//                       "Or continue with",
-//                       style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
-//                     ),
-//                   ),
-//                   Expanded(child: Divider(color: AppColors.textSecondary.withOpacity(0.2))),
-//                 ],
-//               ),
-//
-//               const SizedBox(height: 32),
-//
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//                 children: [
-//                   _socialButton(
-//                     icon: Icons.g_mobiledata_rounded, // Placeholder for Google
-//                     onTap: () {},
-//                     color: Colors.red.shade600,
-//                   ),
-//                   _socialButton(
-//                     icon: Icons.facebook_rounded,
-//                     onTap: () {},
-//                     color: Colors.blue.shade800,
-//                   ),
-//                   _socialButton(
-//                     icon: Icons.apple_rounded,
-//                     onTap: () {},
-//                     color: Colors.black,
-//                   ),
-//                 ],
-//               ),
-//               // ---------------------------
-//
-//               const SizedBox(height: 40),
-//
-//               // Create Account Footer
-//               Center(
-//                 child: GestureDetector(
-//                   onTap: () => context.push('/create-account'),
-//                   child: MouseRegion(
-//                     cursor: SystemMouseCursors.click,
-//                     child: RichText(
-//                       text: const TextSpan(
-//                         text: "Don't have an account? ",
-//                         style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
-//                         children: [
-//                           TextSpan(
-//                             text: "Create Account",
-//                             style: TextStyle(
-//                               color: AppColors.primary,
-//                               fontWeight: FontWeight.bold,
-//                             ),
-//                           ),
-//                         ],
-//                       ),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//               const SizedBox(height: 32),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   // Social Button Widget Builder
-//   Widget _socialButton({
-//     required IconData icon,
-//     required VoidCallback onTap,
-//     required Color color
-//   }) {
-//     return InkWell(
-//       onTap: onTap,
-//       borderRadius: BorderRadius.circular(16),
-//       child: Container(
-//         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-//         decoration: BoxDecoration(
-//           borderRadius: BorderRadius.circular(16),
-//           border: Border.all(color: AppColors.textSecondary.withOpacity(0.1)),
-//           color: AppColors.surface,
-//         ),
-//         child: Icon(icon, color: color, size: 28),
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flurzi_market/core/constants/app_colors.dart';
+import 'package:flurzi_market/routes/app_router.dart';
 import 'package:flurzi_market/core/common_widgets/flurzi_button.dart';
 import 'package:flurzi_market/core/common_widgets/flurzi_text_field.dart';
 
 class SignInScreen extends StatelessWidget {
   const SignInScreen({super.key});
 
-  // 🔐 Logic for Biometric Authentication (Component building next)
   void _handleBiometricAuth(BuildContext context) {
-    // This will be connected to our LocalAuth service soon
-    debugPrint("Triggering Biometric Authentication...");
+    debugPrint("Initializing Secure Biometric Handshake...");
   }
 
   @override
@@ -205,164 +19,168 @@ class SignInScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 20),
-          onPressed: () => context.pop(),
+        scrolledUnderElevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12.0),
+          child: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                color: AppColors.textPrimary, size: 20),
+            onPressed: () => context.pop(),
+          ),
         ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+          padding: const EdgeInsets.symmetric(horizontal: 28.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Welcome Header
+              const SizedBox(height: 20),
+
+              // --- 🏛️ HEADER SECTION ---
               const Text(
                 "Welcome Back",
                 style: TextStyle(
-                  fontSize: 32,
+                  fontSize: 34,
                   fontWeight: FontWeight.w900,
-                  color: AppColors.textPrimary,
-                  letterSpacing: -1.0,
+                  color: AppColors.primary,
+                  letterSpacing: -1.8,
+                  height: 1.1,
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
-                "Sign in to continue to the marketplace.",
+              Text(
+                "Sign in to access your elite marketplace dashboard and global trade tools.",
                 style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.textSecondary,
-                  height: 1.5,
+                  fontSize: 15,
+                  color: AppColors.textSecondary.withOpacity(0.7),
+                  height: 1.6,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 40),
 
-              // Form Fields
+              const SizedBox(height: 48),
+
+              // --- 🏛️ FORM SECTION ---
               const FlurziTextField(
                 label: "Email Address",
-                hint: "Enter your email",
+                hint: "name@company.com",
                 keyboardType: TextInputType.emailAddress,
-                prefixIcon: Icons.email_outlined,
-              ),
-              const SizedBox(height: 24),
-              const FlurziTextField(
-                label: "Password",
-                hint: "Enter your password",
-                isPassword: true,
-                prefixIcon: Icons.lock_outline_rounded,
+                prefixIcon: Icons.alternate_email_rounded,
               ),
 
-              // Forgot Password Link
+              const SizedBox(height: 24),
+
+              // ✅ Eye icon is handled internally by our upgraded FlurziTextField
+              const FlurziTextField(
+                label: "Secure Password",
+                hint: "••••••••••••",
+                isPassword: true,
+                prefixIcon: Icons.shield_moon_outlined,
+              ),
+
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () => context.push('/forgot-password'),
+                  onPressed: () => context.pushNamed(AppRouteNames.forgotPassword),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.primary,
-                    padding: EdgeInsets.zero,
+                    overlayColor: AppColors.primary.withOpacity(0.1),
                   ),
                   child: const Text(
-                    "Forgot Password?",
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                    "Recovery Password?",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      letterSpacing: -0.2,
+                    ),
                   ),
                 ),
               ),
+
               const SizedBox(height: 32),
 
-              // --- PRIMARY ACTION SECTION ---
+              // --- 🏛️ ACTION HUB ---
               Row(
                 children: [
                   Expanded(
-                    flex: 4,
+                    flex: 5,
                     child: FlurziButton(
                       text: "Sign In",
-                      onPressed: () => context.go('/auth-transition'),
+                      icon: Icons.lock_open_rounded,
+                      onPressed: () => context.goNamed(AppRouteNames.authTransition),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  // 🛡️ Biometric Quick-Access Button
-                  Container(
-                    height: 56, // Matching FlurziButton height
-                    width: 56,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.primary.withOpacity(0.2)),
-                    ),
-                    child: IconButton(
-                      icon: const Icon(Icons.fingerprint_rounded, color: AppColors.primary, size: 30),
-                      onPressed: () => _handleBiometricAuth(context),
-                      tooltip: "Biometric Sign In",
-                    ),
-                  ),
+                  const SizedBox(width: 16),
+
+                  _buildBiometricButton(context),
                 ],
               ),
 
-              const SizedBox(height: 40),
+              const SizedBox(height: 54),
 
-              // --- SOCIAL AUTH SECTION ---
+              // --- 🏛️ SOCIAL INTEGRATION ---
               Row(
                 children: [
-                  Expanded(child: Divider(color: AppColors.textSecondary.withOpacity(0.1))),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0),
+                  Expanded(child: Divider(color: AppColors.divider.withOpacity(0.4), thickness: 1)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: Text(
-                      "Or continue with",
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 13, fontWeight: FontWeight.w500),
+                      "SECURE ACCESS",
+                      style: TextStyle(
+                          color: AppColors.textSecondary.withOpacity(0.4),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 2.5
+                      ),
                     ),
                   ),
-                  Expanded(child: Divider(color: AppColors.textSecondary.withOpacity(0.1))),
+                  Expanded(child: Divider(color: AppColors.divider.withOpacity(0.4), thickness: 1)),
                 ],
               ),
 
               const SizedBox(height: 32),
 
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _socialButton(
-                    icon: Icons.g_mobiledata_rounded,
-                    onTap: () {},
-                    color: Colors.red.shade600,
-                  ),
-                  _socialButton(
-                    icon: Icons.facebook_rounded,
-                    onTap: () {},
-                    color: Colors.blue.shade800,
-                  ),
-                  _socialButton(
-                    icon: Icons.apple_rounded,
-                    onTap: () {},
-                    color: Colors.black,
-                  ),
+                  _socialTile(Icons.g_mobiledata_rounded, "Google", () {}),
+                  const SizedBox(width: 16),
+                  _socialTile(Icons.apple_rounded, "Apple", () {}),
                 ],
               ),
 
               const SizedBox(height: 48),
 
-              // Create Account Footer
+              // --- 🏛️ FOOTER ---
               Center(
                 child: GestureDetector(
-                  onTap: () => context.push('/create-account'),
-                  child: RichText(
-                    text: const TextSpan(
-                      text: "Don't have an account? ",
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
-                      children: [
-                        TextSpan(
-                          text: "Create Account",
-                          style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w900,
-                          ),
+                  onTap: () => context.pushNamed(AppRouteNames.createAccount),
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: RichText(
+                      text: const TextSpan(
+                        text: "New to the ecosystem? ",
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
-                      ],
+                        children: [
+                          TextSpan(
+                            text: "Join Now",
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 40),
             ],
           ),
         ),
@@ -370,23 +188,44 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  // Social Button Widget Builder
-  Widget _socialButton({
-    required IconData icon,
-    required VoidCallback onTap,
-    required Color color
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.textSecondary.withOpacity(0.08)),
-          color: AppColors.surface,
+  Widget _buildBiometricButton(BuildContext context) {
+    return Container(
+      height: 56,
+      width: 56,
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(0.06),
+        borderRadius: BorderRadius.circular(18), // Slightly more rounded
+        border: Border.all(color: AppColors.primary.withOpacity(0.12)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => _handleBiometricAuth(context),
+          borderRadius: BorderRadius.circular(18),
+          splashColor: AppColors.primary.withOpacity(0.1),
+          child: const Icon(Icons.fingerprint_rounded, color: AppColors.primary, size: 28),
         ),
-        child: Icon(icon, color: color, size: 28),
+      ),
+    );
+  }
+
+  Widget _socialTile(IconData icon, String label, VoidCallback onTap) {
+    return Expanded(
+      child: OutlinedButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, size: 22),
+        label: Text(label),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(double.infinity, 54),
+          foregroundColor: AppColors.textPrimary,
+          side: BorderSide(color: AppColors.divider.withOpacity(0.6)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          textStyle: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
+            letterSpacing: -0.2,
+          ),
+        ),
       ),
     );
   }
