@@ -30,12 +30,36 @@ Flurzi Market uses a **Feature-First Clean Architecture** to ensure scalability 
 ## 📂 Project Structure
 ```text
 lib/
- ├── core/              # Constants, Themes, & Universal Widgets
- ├── features/          
- │    ├── auth/         # Auth, Splash, & System Guard screens
- │    ├── home/         # Multi-mode Dashboards & Transition logic
- ├── routes/            # Centralized GoRouter configuration
- └── main.dart          # App Entry Point
+ ├── core/                         # 🏛️ The Foundation
+ │    ├── common_widgets/          # Shared components (loaders, overlays)
+ │    │    ├── flurzi_loader.dart
+ │    │    └── loading_overlay.dart
+ │    ├── constants/               # Single source of truth
+ │    │    ├── app_colors.dart
+ │    │    └── app_assets.dart
+ │    ├── theme/                   # Unified Brand Identity
+ │    │    └── app_theme.dart
+ │    └── utils/                   # Logic helpers (validators, formatters)
+ ├── features/                     # 🏛️ Domain Logic (Feature-First)
+ │    ├── auth/                    # Verification & Guard Rails
+ │    │    └── presentation/
+ │    │         ├── screens/       # Splash, Welcome, Sign-in, OTP
+ │    │         └── widgets/       # Auth-specific UI
+ │    ├── home/                    # Multi-mode Orchestration
+ │    │    └── presentation/
+ │    │         ├── screens/       # AuthTransition, PurposeSelection
+ │    │         └── widgets/       # seller_tabs/, buyer_tabs/
+ │    ├── market/                  # Product Discovery & Listings
+ │    │    └── widgets/            # market_product_card.dart
+ │    ├── profile/                 # User Identity & Preferences
+ │    │    └── presentation/screens/
+ │    ├── wallet/                  # FinTech Layer
+ │    │    └── presentation/widgets/# flc_balance_pill.dart
+ │    ├── notifications/           # Real-time Signals
+ │    └── settings/                # System Config
+ ├── routes/                       # 🏛️ Navigation Engine
+ │    └── app_router.dart          # Centralized GoRouter + Transitions
+ └── main.dart                     # 🏛️ App Entry Point
 ```
 
 ---
